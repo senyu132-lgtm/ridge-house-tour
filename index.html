@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>山隐 · 全屋漫游</title><style>body{margin:0;background:#261f19;color:#fff5e4;text-align:center;font:16px system-ui}main{position:fixed;inset:0;display:grid;place-content:center;padding:25px}h1{font:36px serif;letter-spacing:.3em}iframe{position:fixed;inset:0;width:100%;height:100%;border:none}</style><main><h1>山隐</h1><div id="msg">正在载入全屋漫游…</div></main><script>
+(async()=>{try{let h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');let k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(h),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+window.readRoom=async n=>{let r=await fetch('./'+n+'.bin');if(!r.ok)throw Error();let a=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))};
+let f=document.createElement('iframe');f.allowFullscreen=true;f.title='山隐全屋漫游';f.srcdoc=new TextDecoder().decode(await readRoom('room'));document.body.append(f)
+}catch{document.getElementById('msg').textContent='请复制完整分享链接，用系统浏览器打开。'}})()
+</script></html>
